@@ -1,179 +1,216 @@
-# 🧩 AutiPlan
+<div align="center">
 
-> **Aplikasi Penjadwalan Visual Ramah Sensorik untuk Anak dengan Autism Spectrum Disorder (ASD) dan Pengasuh (Caregiver)**
+# AutiPlan
 
-[![Flutter Version](https://img.shields.io/badge/Flutter-3.x-02569B?logo=flutter&logoColor=white)](https://flutter.dev)
-[![Dart Version](https://img.shields.io/badge/Dart-3.x-0175C2?logo=dart&logoColor=white)](https://dart.dev)
-[![Design Thinking](https://img.shields.io/badge/Design%20Thinking-Prototype%20%26%20Test-orange)](#)
-[![License](https://img.shields.io/badge/License-Academic%20Project-green)](#)
+**Aplikasi Penjadwalan Visual Ramah Sensorik untuk Anak dengan *Autism Spectrum Disorder* (ASD) dan Pengasuh**
 
----
+[![Flutter](https://img.shields.io/badge/Flutter-3.x-02569B?logo=flutter&logoColor=white)](https://flutter.dev)
+[![Dart](https://img.shields.io/badge/Dart-3.12+-0175C2?logo=dart&logoColor=white)](https://dart.dev)
+[![Firebase](https://img.shields.io/badge/Firebase-Auth%20%7C%20Firestore%20%7C%20FCM-FFCA28?logo=firebase&logoColor=black)](https://firebase.google.com)
+[![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers%20%26%20KV-F38020?logo=cloudflare&logoColor=white)](https://workers.cloudflare.com)
+[![Accessibility](https://img.shields.io/badge/Accessibility-WCAG%20%26%20TalkBack%20Audited-4F8F6A)](#kualitas-kode--aksesibilitas)
 
-## 📖 Tentang AutiPlan
+[Tentang](#-latar-belakang--solusi) •
+[Fitur Utama](#-fitur-utama) •
+[Prinsip Desain](#-prinsip-desain-ramah-sensorik) •
+[Arsitektur](#-arsitektur--teknologi) •
+[Instalasi](#-memulai-getting-started) •
+[Hasil Uji Coba](#-evaluasi--uji-kelayakan) •
+[Tim Pengembang](#-tim-pengembang)
 
-Anak dengan spektrum autisme (*Autism Spectrum Disorder* / ASD) memiliki kebutuhan tinggi terhadap prediktabilitas rutinitas harian. Perubahan jadwal yang terjadi secara mendadak sering kali memicu disrupsi kognitif, kebingungan, hingga kecemasan (*anxiety*) dan tantrum. Di sisi lain, orang tua atau pengasuh (*caregiver*) kerap menghadapi tantangan dalam menyusun dan mengomunikasikan perubahan aktivitas tanpa mengejutkan anak.
-
-**AutiPlan** hadir sebagai solusi berbasis *Design Thinking* dan prinsip *Human-Computer Interaction* (HCI/IMK). Aplikasi ini menyediakan sistem penjadwalan visual dua peran (*dual-role*) terintegrasi yang dirancang khusus dengan memperhatikan batasan stimulasi sensorik anak berkebutuhan khusus.
-
----
-
-## ✨ Fitur Utama
-
-AutiPlan mengintegrasikan dua antarmuka dalam satu ekosistem:
-
-### 1. 👨‍👩‍👧 Sisi Orang Tua / Pengasuh (*Caregiver*)
-* **Dashboard & Manajemen Jadwal:** Menyusun, mengubah, dan menghapus jadwal kegiatan harian maupun mingguan dengan navigasi kalender yang intuitif.
-* **Jadwal Berulang (*Recurring Activities*):** Mendukung pengaturan kegiatan rutin otomatis berdasarkan hari (Senin–Minggu).
-* **Deteksi Bentrok Otomatis (*Conflict Resolution*):** Mendeteksi jadwal yang bertumpukan secara *real-time* dan memberikan rekomendasi slot waktu luang terdekat.
-* **Jeda Transisi & Waktu Tenang (*Quiet Time*):** Menganalisis jeda antar-kegiatan (minimal 10 menit) serta menyarankan waktu istirahat tanpa gawai minimal 30 menit sebelum jam tidur.
-* **Mesin Saran Cerdas (*Smart Suggestion Engine*):** Merekomendasikan pengisian hari kosong (*empty day*) dan mode mandiri (*independence mode*) saat anak konsisten menyelesaikan kegiatan tepat waktu.
-* **Sinkronisasi Multi-Perangkat (Cloud Firestore):** Terhubung langsung dengan HP anak melalui kode pasang (*pairing code*) 6 digit yang aman tanpa perlu login akun yang rumit.
-* **Notifikasi Push Instan (FCM):** Menerima notifikasi langsung di ponsel pengasuh ketika anak menekan tombol darurat atau membaca perubahan jadwal.
-
-### 2. 🧒 Sisi Anak (*Child - Rafi, 12 Tahun*)
-* **Antarmuka Tenang & Ramah Sensorik (*Calm Palette*):** Dirancang tanpa warna merah tajam, tanpa hitam pekat (*pure black*), tanpa gradien kontras, serta bebas dari animasi pantul atau getaran yang memicu distorsi sensorik.
-* **Pemberitahuan Perubahan Lembut ("Dulu ➔ Sekarang"):** Perubahan jadwal disajikan melalui banner komparatif yang menenangkan—bukan berupa *pop-up* mendadak yang mengejutkan.
-* **Ceklis Langkah Terurai (*Step-by-Step Checklist*):** Memecah setiap kegiatan menjadi sub-langkah konkret yang dapat dicentang secara mandiri oleh anak.
-* **Pengingat Jadwal Lokal (*Local Notifications*):** Menampilkan pengingat otomatis di perangkat sebelum kegiatan dimulai dengan kanal notifikasi tenang tanpa suara yang mengejutkan.
-* **Tombol Darurat Satu Sentuhan (*Emergency Button*):** Tombol mengambang (*floating*) di pojok kanan bawah yang langsung menghubungkan anak ke panggilan telepon orang tua saat merasa cemas atau butuh bantuan mendesak.
-* **Personalisasi Tema Visual:** Pilihan warna pastel yang menenangkan sesuai preferensi anak.
+</div>
 
 ---
 
-## 📱 Tangkapan Layar Aplikasi
+## Latar Belakang & Solusi
 
-### 👨‍👩‍👧 Mode Demo & Sisi Pengasuh (Caregiver)
-| Pilih Peran Demo | Beranda Pengasuh | Manajemen Jadwal | Profil & Akun |
+Anak dengan spektrum autisme (*Autism Spectrum Disorder* / ASD) memiliki kebutuhan tinggi terhadap prediktabilitas dan keteraturan rutinitas harian. Perubahan jadwal yang terjadi secara mendadak sering kali memicu beban kognitif berlebih, kebingungan, kecemasan (*anxiety*), hingga tantrum. Di sisi lain, orang tua atau pengasuh (*caregiver*) kerap kesulitan mengomunikasikan perubahan rencana harian secara tenang dan terstruktur.
+
+**AutiPlan** dirancang menggunakan pendekatan *Design Thinking* dan prinsip *Human-Computer Interaction* untuk menjembatani komunikasi rutinitas antara pengasuh dan anak. Aplikasi ini mengintegrasikan ekosistem **dua peran (*dual-role*)** secara *real-time* dan memberikan kendali penjadwalan cerdas bagi orang tua sekaligus menghadirkan antarmuka visual yang tenang, terprediksi, dan bebas distraksi sensorik bagi anak.
+
+---
+
+## Fitur Utama
+
+### 1. Sisi Orang Tua / Pengasuh (*Caregiver*)
+* **Manajemen Jadwal Multi-Anak:** Mengelola jadwal harian dan mingguan secara terpisah untuk setiap profil anak lengkap dengan preferensi sensorik (*hal yang disukai & dihindari*).
+* **Katalog Template Rutinitas Cepat:** Tersedia **23 template aktivitas terstruktur** dan **4 paket rutinitas siap pakai** (*Pagi, Sekolah & Siang, Sore & Olahraga, Malam & Spiritual*) dengan validasi bentrok otomatis.
+* **Kegiatan Berulang (*Recurring Activities*):** Pengaturan jadwal rutin mingguan (Senin–Minggu) yang diperluas secara otomatis setiap pergantian hari.
+* **Deteksi Bentrok & Rekomendasi Slot Kosong:** Mencegah jadwal bertumpukan secara *real-time* melalui peringatan bernada tenang serta rekomendasi jam kosong terdekat.
+* **Mesin Saran Cerdas (*Rule-Based Suggestion Engine*):**
+  * *Waktu Tenang (Quiet Time):* Mengingatkan jeda bebas layar minimal 30 menit sebelum waktu tidur.
+  * *Jeda Transisi:* Menjaga jeda antar-aktivitas (minimal 10 menit) agar anak tidak kewalahan saat berpindah kegiatan.
+  * *Latihan Mandiri:* Merekomendasikan penyederhanaan instruksi saat anak konsisten menyelesaikan kegiatan tepat waktu selama 5 hari berturut-turut.
+  * *Pengisian Hari Kosong:* Menyarankan aktivitas positif berdasarkan minat anak pada hari tanpa jadwal.
+* **Pratinjau & Pengiriman Perubahan ("Dulu ➔ Sekarang"):** Setiap perubahan jam, ikon, atau nama kegiatan wajib disertai alasan singkat dan dapat dipratinjau sebelum dikirim ke perangkat anak.
+* **Penautan Perangkat 6 Digit & Notifikasi Push (FCM):** Menghubungkan ponsel anak cukup dengan kode pasang (*pairing code*) 6 digit berbatas waktu tanpa perlu login email di perangkat anak, dilengkapi notifikasi *push* instan saat anak melihat perubahan jadwal atau menekan tombol darurat.
+* **Panduan Interaktif (*Live Tutor*) & Pemulihan Akun:** Dilengkapi panduan awal 5 langkah di dalam aplikasi serta pemulihan kata sandi terintegrasi melalui *Android App Links*.
+
+### 2. Sisi Anak (*Child*)
+* **Antarmuka Ramah Sensorik (*Calm Sensory UI*):** Dirancang tanpa warna merah tajam, tanpa hitam pekat (`#000000`), tanpa gradien mencolok, serta bebas dari animasi memantul (*bounce*), suara kejut, atau getaran berlebih.
+* **Mode Hanya-Lihat (*Read-Only Protection*):** Bebas dari tombol tambah, ubah, atau hapus jadwal untuk mencegah salah tekan dan menurunkan beban kognitif anak.
+* **Pemberitahuan Perubahan Tenang ("Dulu ➔ Sekarang"):** Perubahan jadwal ditampilkan melalui banner lembut di bagian atas daftar dan halaman komparatif visual beserta pesan penenang dari orang tua bukan *pop-up* mendadak.
+* **Ceklis Langkah Terurai & Mode Mandiri:** Memecah aktivitas menjadi langkah-langkah konkret yang dapat dicentang satu per satu hingga tuntas, atau diringkas otomatis ketika *Mode Mandiri* aktif.
+* **Pengingat Jadwal Lokal (*Silent/Calm Local Reminders*):** Pengingat otomatis di perangkat anak sebelum kegiatan dimulai menggunakan kanal notifikasi yang tenang.
+* **Tombol Darurat Satu Sentuhan (*Emergency Call*):** Tombol bantuan cepat untuk menghubungi nomor telepon utama pengasuh (beserta eskalasi ke kontak cadangan setelah 30 detik) ketika anak merasa cemas.
+* **Personalisasi 3 Tema Pastel:** Pilihan palet warna menenangkan (*Laut Tenang*, *Padang Hijau*, dan *Pagi Hangat*) yang dapat dipilih sendiri oleh anak.
+
+---
+
+## Tangkapan Layar Aplikasi
+
+### Antarmuka Pengasuh (*Caregiver*)
+| Pemilihan Peran | Beranda Pengasuh | Manajemen Jadwal | Profil & Pengaturan |
 | :---: | :---: | :---: | :---: |
-| <img src="screenshots/01_pilih_peran.jpg" width="220" alt="Pilih Peran Demo" /> | <img src="screenshots/02_beranda_orang_tua.jpg" width="220" alt="Beranda Pengasuh" /> | <img src="screenshots/03_jadwal_orang_tua.jpg" width="220" alt="Manajemen Jadwal" /> | <img src="screenshots/04_akun_orang_tua.jpg" width="220" alt="Profil dan Pengaturan" /> |
+| <img src="screenshots/01_pilih_peran.jpg" width="210" alt="Pemilihan Peran" /> | <img src="screenshots/02_beranda_orang_tua.jpg" width="210" alt="Beranda Pengasuh" /> | <img src="screenshots/03_jadwal_orang_tua.jpg" width="210" alt="Manajemen Jadwal" /> | <img src="screenshots/04_akun_orang_tua.jpg" width="210" alt="Profil dan Pengaturan" /> |
 
-### 🧒 Sisi Anak (Ramah Sensorik - Rafi)
-| Jadwal Hari Ini | Ceklis Langkah Kegiatan | Apresiasi Selesai (Maskot) | Panggilan Darurat Cepat | Personalisasi Tema |
+### Antarmuka Anak (*Sensory-Friendly View*)
+| Jadwal Hari Ini | Ceklis Langkah | Apresiasi Selesai | Panggilan Darurat | Pilihan Tema |
 | :---: | :---: | :---: | :---: | :---: |
-| <img src="screenshots/05_jadwal_anak.jpg" width="190" alt="Jadwal Hari Ini" /> | <img src="screenshots/06_ceklis_langkah_anak.jpg" width="190" alt="Ceklis Langkah Kegiatan" /> | <img src="screenshots/07_selesai_maskot.jpg" width="190" alt="Apresiasi Maskot" /> | <img src="screenshots/08_panggilan_darurat.jpg" width="190" alt="Panggilan Darurat" /> | <img src="screenshots/09_pilih_tema_anak.jpg" width="190" alt="Pilihan Tema Warna" /> |
+| <img src="screenshots/05_jadwal_anak.jpg" width="180" alt="Jadwal Hari Ini" /> | <img src="screenshots/06_ceklis_langkah_anak.jpg" width="180" alt="Ceklis Langkah Kegiatan" /> | <img src="screenshots/07_selesai_maskot.jpg" width="180" alt="Apresiasi Maskot" /> | <img src="screenshots/08_panggilan_darurat.jpg" width="180" alt="Panggilan Darurat" /> | <img src="screenshots/09_pilih_tema_anak.jpg" width="180" alt="Pilihan Tema Warna" /> |
 
 ---
 
-## 🎨 Prinsip Desain Sensorik (IMK)
+## Prinsip Desain Ramah Sensorik
 
-Sesuai pedoman desain untuk neurodivergensi:
-1. **Prediktabilitas:** Informasi disajikan secara konsisten dengan tata letak horizontal yang mudah dipindai.
-2. **Tanpa Distraksi Destruktif:** Sisi anak bersifat *read-only* (tanpa tombol edit/hapus) untuk mencegah salah tekan dan rasa frustrasi.
-3. **Satu Aksi Utama per Layar:** Mengurangi beban kognitif (*cognitive load*) anak dalam menentukan tindakan berikutnya.
-4. **Tipografi Inklusif:** Menggunakan font **Lexend** (untuk keterbacaan optimal bagi anak) dan **Inter** (antarmuka pengasuh yang bersih).
+Seluruh komponen antarmuka AutiPlan dibangun di atas token desain terpusat (`lib/core/theme/`) yang mengacu pada pedoman aksesibilitas neurodivergensi:
 
----
-
-## 🛠️ Arsitektur & Teknologi
-
-* **Aplikasi Mobile (Client):**
-  * **Framework:** [Flutter](https://flutter.dev) (Dart 3)
-  * **State Management:** [Riverpod](https://riverpod.dev)
-  * **Routing & Deep Linking:** [GoRouter](https://pub.dev/packages/go_router) (*StatefulShellRoute* untuk multi-tab & session guard)
-  * **Desain & Ikonografi:** [Lucide Icons](https://lucide.dev)
-  * **Notifikasi Lokal:** `flutter_local_notifications` dengan dukungan zona waktu (*timezone*) dan Java 8 Desugaring
-* **Layanan Cloud & Backend:**
-  * **Database & Aturan Akses:** [Firebase Firestore](https://firebase.google.com/docs/firestore) dengan *family-scoped security rules*
-  * **Push Notification:** [Firebase Cloud Messaging (FCM HTTP v1)](https://firebase.google.com/docs/cloud-messaging)
-  * **Edge API & Rate Limiting:** [Cloudflare Workers](https://workers.cloudflare.com/) (TypeScript) & Cloudflare KV
-* **Kualitas Kode & Aksesibilitas:**
-  * **433 Tes Otomatis (Flutter):** Meliputi unit test aturan jadwal, suggestion engine, sinkronisasi, dan tes widget.
-  * **77 Tes Backend (Vitest):** Pengujian menyeluruh untuk API pairing dan push dispatch.
-  * **Audit Aksesibilitas Penuh:** 96+ pengujian aksesibilitas mencakup kontras warna WCAG, target sentuh (min. 48dp), dan dukungan pembaca layar (*Semantics / TalkBack*).
+1. **Prediktabilitas Tata Letak:** Struktur kartu dan urutan informasi konsisten di setiap layar sehingga mudah dipindai tanpa kejutan visual.
+2. **Satu Aksi Utama per Layar:** Meminimalkan kebingungan pengambilan keputusan (*decision fatigue*) pada anak.
+3. **Transisi Halus & Terkendali:** Hanya menggunakan transisi *fade* atau *slide* singkat (`150–200 ms`, `Curves.easeOut`) tanpa efek pegas, *shimmer*, atau *confetti*.
+4. **Tipografi Inklusif & Responsif:** Menggunakan font **Lexend** (tinggi baris 140% untuk keterbacaan optimal bagi anak) dan **Inter** (untuk kepadatan informasi sisi pengasuh), serta menghormati skala ukuran teks sistem (*dynamic text scaling*).
+5. **Bahasa Non-Menghakimi:** Kegiatan yang terlewat tidak pernah diberi label merah atau kata *"Terlambat"* demi menjaga regulasi emosi anak.
 
 ---
 
-## 📂 Struktur Direktori
+## Arsitektur & Teknologi
+
+```mermaid
+flowchart LR
+    P["Perangkat Pengasuh<br/>(Flutter App)"]
+    C["Perangkat Anak<br/>(Flutter App)"]
+    FA["Firebase Auth<br/>& App Links"]
+    FS[("Cloud Firestore<br/>Offline-First & Rules")]
+    CW["Cloudflare Worker<br/>(Pairing & Notify API)"]
+    KV[("Cloudflare KV<br/>Rate Limiter")]
+    FCM["Firebase Cloud<br/>Messaging (HTTP v1)"]
+
+    P <-->|"Email Auth"| FA
+    C <-->|"Anon Session"| FA
+    P <-->|"Real-time Sync"| FS
+    C <-->|"Read / Check-in"| FS
+    P -->|"Buat Kode 6 Digit"| CW
+    C -->|"Klaim Kode & Trigger Push"| CW
+    CW <-->|"Batas Percobaan"| KV
+    CW <-->|"Verifikasi JWT & Baca Dokumen"| FS
+    CW -->|"Kirim Push Darurat / Dilihat"| FCM
+    FCM -->|"Notifikasi Instan"| P
+```
+
+### Tech Stack
+
+| Lapisan | Teknologi | Peran dalam Sistem |
+|---|---|---|
+| **Mobile Client** | Flutter 3 & Dart 3.12+ | Aplikasi lintas platform (fokus utama Android, `minSdk 23`) |
+| **State & Routing** | Riverpod 2 & GoRouter 15 | Manajemen state reaktif, *session redirect guard*, & *deep linking* |
+| **UI & Notifikasi Lokal** | Lucide Icons & `flutter_local_notifications` | Ikonografi bersih & pengingat jadwal berbasis zona waktu lokal |
+| **Auth & Database** | Firebase Auth & Cloud Firestore | Autentikasi pengasuh, sesi anonim anak, sinkronisasi *offline-first*, & *family-scoped security rules* |
+| **Edge Backend** | Cloudflare Workers (TypeScript) & `jose` | Verifikasi token JWT RS256, pembuatan/klaim kode pasang 6 digit, & pengiriman FCM HTTP v1 |
+| **Proteksi & Hosting** | Cloudflare KV & Firebase Hosting | *Rate limiting* klaim kode pasang (per UID & per IP/IPv6 `/64`) serta verifikasi *Android App Links* (`assetlinks.json`) |
+
+### Kualitas Kode & Aksesibilitas
+* **460+ Pengujian Otomatis Flutter (`test/`):** Mencakup *unit test* aturan jadwal, *recurrence*, mesin saran, repositori Firestore, hingga *widget test* alur pengasuh dan anak.
+* **Audit Aksesibilitas Otomatis (`test/accessibility_test.dart`):** Memvalidasi ukuran target sentuh minimal `48×48 dp`, kelengkapan label pembaca layar (*Semantics / TalkBack*), dan rasio kontras teks WCAG hingga skala teks `1.3x` di ketiga tema warna anak.
+* **77 Pengujian Edge Worker (`worker/test/`) & 10 Pengujian Firestore Rules (`firebase/tests/`):** Memastikan keamanan isolasi data antar-keluarga, pembatasan hak tulis perangkat anak, serta ketahanan *rate limiter*.
+
+---
+
+## Struktur Direktori
 
 ```text
 Autiplan/
+├── assets/fonts/                # Bundel font lokal Inter & Lexend (tanpa fetch internet)
 ├── lib/
-│   ├── core/                    # Token desain (warna, tipografi), router, clock, & komponen UI
-│   ├── data/                    # Models, repository (lokal & Firestore), sync, push, reminder, & providers
-│   ├── domain/                  # Aturan jadwal, deteksi bentrok, & mesin saran otomatis
+│   ├── core/                    # Token desain (warna, tipografi, radius), clock, router, & reusable widgets
+│   ├── data/                    # Models, repository Firestore, diff sync, sesi, push FCM, & local reminder
+│   ├── domain/                  # Pure Dart business rules: jadwal, bentrok, recurrence, template, & suggestion engine
 │   ├── features/
-│   │   ├── caregiver/           # Layar orang tua (Beranda, Jadwal mingguan, Notifikasi, Akun)
-│   │   ├── child/               # Layar anak (Jadwal visual, Ceklis langkah, Panggilan darurat, Tema)
-│   │   ├── pairing/             # Alur penghubung perangkat (Pairing code 6 digit)
-│   │   └── role_picker/         # Layar pilih peran & mode demo
-│   ├── app.dart                 # Konfigurasi MaterialApp, tema, & session watcher
-│   └── main.dart                # Entry point aplikasi Flutter
-├── worker/                      # Backend Cloudflare Worker (TypeScript)
-│   ├── src/                     # Endpoint /pair, /notify, & integrasi Firestore FCM
-│   └── test/                    # Pengujian unit backend (Vitest)
-├── test/                        # 433 unit, widget, dan accessibility tests
-└── screenshots/                 # Tangkapan layar aplikasi untuk README
+│   │   ├── onboarding/          # Sambutan peran, daftar/masuk, lupa sandi (App Links), profil awal, & tautan kode 6 digit
+│   │   ├── caregiver/           # Beranda, kalender jadwal, template rutinitas, Live Tutor, saran, notifikasi, & akun
+│   │   ├── child/               # Jadwal anak, komparasi perubahan, ceklis langkah, layar berhasil, darurat, & tema
+│   │   └── common/              # Pemetaan pesan galat yang tenang & konsisten
+│   ├── firebase_options.dart    # Konfigurasi platform Firebase (FlutterFire)
+│   ├── app.dart                 # Konfigurasi MaterialApp.router, lokalisasi id_ID, & tema dinamis
+│   └── main.dart                # Entry point aplikasi & injeksi provider
+├── worker/                      # Serverless API Cloudflare Worker (TypeScript + Vitest)
+│   ├── src/                     # Verifikasi JWT Firebase, endpoint /pairing/*, /notify, & klien REST Firestore/FCM
+│   └── test/                    # Unit test backend Worker
+├── firebase/
+│   ├── firestore.rules          # Aturan keamanan Firestore berbasis anggota keluarga & peran perangkat
+│   └── tests/                   # Pengujian aturan keamanan dengan Firebase Emulator & Vitest
+├── public/                      # Halaman fallback reset kata sandi & .well-known/assetlinks.json (App Links)
+├── test/                        # Unit, widget, dan accessibility test suite Flutter
+└── screenshots/                 # Dokumentasi tangkapan layar antarmuka aplikasi
 ```
 
 ---
 
-## 🚀 Memulai (Getting Started)
+## Memulai (*Getting Started*)
 
 ### Prasyarat
-* [Flutter SDK](https://docs.flutter.dev/get-started/install) (versi stable terbaru)
-* [Dart SDK](https://dart.dev/get-dart)
-* Android Studio / VS Code dengan ekstensi Flutter & Dart
+* **Flutter SDK** (versi *stable* terbaru dengan Dart `^3.12.2`)
+* **Node.js 20+** & **npm** (opsional, untuk menjalankan atau menguji Cloudflare Worker dan Firestore Rules)
+* Perangkat Android atau Emulator (`minSdk 23` / Android 6.0+)
 
-### Instalasi & Menjalankan Aplikasi
+### 1. Menjalankan Aplikasi Mobile (Flutter)
 
-1. **Clone repositori ini:**
+```bash
+# 1. Clone repositori
+git clone https://github.com/adityaanandaa1/Autiplan.git
+cd Autiplan
+
+# 2. Pasang dependensi paket Dart/Flutter
+flutter pub get
+
+# 3. Jalankan aplikasi (tanpa Worker URL akan otomatis memakai mode fallback lokal untuk endpoint pairing/push)
+flutter run
+
+# Opsional: Jalankan dengan endpoint Cloudflare Worker aktif
+flutter run --dart-define=WORKER_URL=https://<nama-worker-anda>.workers.dev
+```
+
+> **Catatan Konfigurasi Firebase:** Proyek ini menyertakan konfigurasi klien proyek pengembangan agar siap diuji. Jika Anda ingin menghubungkan ke proyek Firebase milik sendiri, jalankan `flutterfire configure` untuk memperbarui `lib/firebase_options.dart` dan `android/app/google-services.json`, lalu terapkan aturan keamanan di `firebase/firestore.rules`.
+
+### 2. Menjalankan Analisis & Pengujian
+
+```bash
+# Analisis statis kode Flutter/Dart
+flutter analyze
+
+# Jalankan seluruh unit, widget, dan accessibility test Flutter
+flutter test
+
+# Jalankan unit test backend Cloudflare Worker
+cd worker
+npm install
+npm test
+```
+
+*(Opsional)* Untuk menguji aturan keamanan Firestore secara lokal dengan Firebase Emulator:
+```bash
+cd firebase/tests
+npm install
+npx firebase emulators:exec --only firestore "npm test"
+```
+
+### 3. Menjalankan / Men-deploy Cloudflare Worker *(Opsional)*
+
+1. Salin berkas `worker/.dev.vars.example` menjadi `worker/.dev.vars` (berkas ini sudah diabaikan oleh Git).
+2. Isi `FIREBASE_PROJECT_ID` dan JSON *Service Account* Firebase pada `worker/.dev.vars` untuk pengembangan lokal (`npx wrangler dev`), atau simpan sebagai *secret* terenkripsi saat produksi:
    ```bash
-   git clone https://github.com/username/autiplan.git
-   cd autiplan
-   ```
-
-2. **Pasang dependensi:**
-   ```bash
-   flutter pub get
-   ```
-
-3. **Jalankan analisis kode:**
-   ```bash
-   flutter analyze
-   ```
-
-4. **Jalankan pengujian unit & widget:**
-   ```bash
-   flutter test
-   ```
-
-5. **Jalankan aplikasi di emulator atau perangkat fisik:**
-   ```bash
-   flutter run
+   cd worker
+   npx wrangler secret put FIREBASE_SERVICE_ACCOUNT
+   npx wrangler deploy
    ```
 
 ---
-
-## 📊 Hasil Uji Coba Prototipe
-
-Berdasarkan pengujian lapangan (*Usability Testing*) pada mata kuliah **Manajemen Inovasi Pendidikan / IMK**, aplikasi memperoleh tingkat kelayakan keseluruhan sebesar **78,3% (Kategori Baik)** dengan rincian:
-* **Isi / Materi:** `86,7%` (Sangat Baik)
-* **Kemanfaatan:** `80,0%` (Baik)
-* **Kesesuaian Kebutuhan:** `80,0%` (Baik)
-* **Keterbacaan Teks & Ikon:** `80,0%` (Baik)
-* **Desain Tampilan Sensorik:** `80,0%` (Baik)
-* **Kemenarikan Maskot & Tema:** `80,0%` (Baik)
-* **Kemudahan Penggunaan:** `73,3%` (Baik)
-* **Kepraktisan:** `66,7%` (Baik)
-
----
-
-## 👥 Tim Pengembang (Kelompok 8)
-
-Proyek ini disusun untuk memenuhi tugas mata kuliah **Manajemen Inovasi**, Program Studi Pendidikan Teknik Informatika / Ilmu Komputer, Universitas Negeri Malang (Offering G6 2026):
-
-| No | Nama | NIM | Peran Utama |
-|:--:|---|:--:|---|
-| 1 | **Asyam Sakhi Maulana** | `240535600363` | Ketua Tim & Product Lead |
-| 2 | **Aditya Ananda Kasi** | `240535606063` | Lead Developer |
-| 3 | **Zainur Rohman** | `250611602556` | Fasilitator Pengujian Pengguna |
-| 4 | **Muchammad Zainuddin** | `250771623553` | Koordinator Uji Coba |
-| 5 | **Martinoes Cristian Saputra** | `250771602183` | Penyusun Instrumen & Analisis Data |
-
-**Dosen Pengampu:** Dr. M. Luthfi Oktarianto, M.Pd., MCE.
-
----
-
-<p align="center">
-  2026
-</p>
