@@ -9,15 +9,6 @@
 [![Firebase](https://img.shields.io/badge/Firebase-Auth%20%7C%20Firestore%20%7C%20FCM-FFCA28?logo=firebase&logoColor=black)](https://firebase.google.com)
 [![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers%20%26%20KV-F38020?logo=cloudflare&logoColor=white)](https://workers.cloudflare.com)
 [![Accessibility](https://img.shields.io/badge/Accessibility-WCAG%20%26%20TalkBack%20Audited-4F8F6A)](#kualitas-kode--aksesibilitas)
-
-[Tentang](#-latar-belakang--solusi) •
-[Fitur Utama](#-fitur-utama) •
-[Prinsip Desain](#-prinsip-desain-ramah-sensorik) •
-[Arsitektur](#-arsitektur--teknologi) •
-[Instalasi](#-memulai-getting-started) •
-[Hasil Uji Coba](#-evaluasi--uji-kelayakan) •
-[Tim Pengembang](#-tim-pengembang)
-
 </div>
 
 ---
@@ -139,7 +130,7 @@ Autiplan/
 │   │   ├── caregiver/           # Beranda, kalender jadwal, template rutinitas, Live Tutor, saran, notifikasi, & akun
 │   │   ├── child/               # Jadwal anak, komparasi perubahan, ceklis langkah, layar berhasil, darurat, & tema
 │   │   └── common/              # Pemetaan pesan galat yang tenang & konsisten
-│   ├── firebase_options.dart    # Konfigurasi platform Firebase (FlutterFire)
+│   ├── firebase_options.dart.example # Contoh konfigurasi Firebase (dibuat lewat flutterfire configure)
 │   ├── app.dart                 # Konfigurasi MaterialApp.router, lokalisasi id_ID, & tema dinamis
 │   └── main.dart                # Entry point aplikasi & injeksi provider
 ├── worker/                      # Serverless API Cloudflare Worker (TypeScript + Vitest)
@@ -169,17 +160,22 @@ Autiplan/
 git clone https://github.com/adityaanandaa1/Autiplan.git
 cd Autiplan
 
-# 2. Pasang dependensi paket Dart/Flutter
+# 2. Konfigurasi Firebase klien (pilih salah satu):
+#    a) Otomatis via FlutterFire CLI:
+flutterfire configure
+#    b) Atau salin dari berkas contoh dan isi sesuai proyek Firebase Anda:
+#       - lib/firebase_options.dart.example       -> lib/firebase_options.dart
+#       - android/app/google-services.json.example -> android/app/google-services.json
+
+# 3. Pasang dependensi paket Dart/Flutter
 flutter pub get
 
-# 3. Jalankan aplikasi (tanpa Worker URL akan otomatis memakai mode fallback lokal untuk endpoint pairing/push)
+# 4. Jalankan aplikasi (tanpa Worker URL akan otomatis memakai mode fallback lokal untuk endpoint pairing/push)
 flutter run
 
 # Opsional: Jalankan dengan endpoint Cloudflare Worker aktif
 flutter run --dart-define=WORKER_URL=https://<nama-worker-anda>.workers.dev
 ```
-
-> **Catatan Konfigurasi Firebase:** Proyek ini menyertakan konfigurasi klien proyek pengembangan agar siap diuji. Jika Anda ingin menghubungkan ke proyek Firebase milik sendiri, jalankan `flutterfire configure` untuk memperbarui `lib/firebase_options.dart` dan `android/app/google-services.json`, lalu terapkan aturan keamanan di `firebase/firestore.rules`.
 
 ### 2. Menjalankan Analisis & Pengujian
 
@@ -205,8 +201,9 @@ npx firebase emulators:exec --only firestore "npm test"
 
 ### 3. Menjalankan / Men-deploy Cloudflare Worker *(Opsional)*
 
-1. Salin berkas `worker/.dev.vars.example` menjadi `worker/.dev.vars` (berkas ini sudah diabaikan oleh Git).
-2. Isi `FIREBASE_PROJECT_ID` dan JSON *Service Account* Firebase pada `worker/.dev.vars` untuk pengembangan lokal (`npx wrangler dev`), atau simpan sebagai *secret* terenkripsi saat produksi:
+1. Salin `worker/wrangler.toml.example` menjadi `worker/wrangler.toml`, lalu isi `FIREBASE_PROJECT_ID` dan ID Namespace Cloudflare KV (`ATTEMPTS`).
+2. Salin berkas `worker/.dev.vars.example` menjadi `worker/.dev.vars` (kedua berkas konfigurasi aktif tersebut sudah diabaikan oleh Git).
+3. Isi JSON *Service Account* Firebase pada `worker/.dev.vars` untuk pengembangan lokal (`npx wrangler dev`), atau simpan sebagai *secret* terenkripsi saat produksi:
    ```bash
    cd worker
    npx wrangler secret put FIREBASE_SERVICE_ACCOUNT

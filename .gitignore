@@ -44,13 +44,32 @@ app.*.map.json
 /android/app/profile
 /android/app/release
 
+# Node, environment, & Cloudflare Worker secrets/config
 node_modules/
+.env
+.env.*
+!.env.example
 worker/.dev.vars
+worker/wrangler.toml
 *service-account*.json
 
-# Skill agen lokal
-.agents/
+# Konfigurasi klien Firebase & kunci rilis Android/iOS
+android/app/google-services.json
+ios/Runner/GoogleService-Info.plist
+lib/firebase_options.dart
+**/key.properties
+*.jks
+*.keystore
 
-# Instruksi agen dan dokumentasi lokal (tidak diunggah ke GitHub)
-/CLAUDE.md
+# Cache & konfigurasi alat lokal
+.agents/
+.claude/
+.firebase/
+
+# Instruksi agen, desain internal, dan dokumen handoff (tidak diunggah ke GitHub)
+CLAUDE.md
+HANDOFF.md
+DECISIONS.md
+/autiplan-handoff/
+/design/
 /docs/

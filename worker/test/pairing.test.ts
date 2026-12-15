@@ -396,7 +396,7 @@ describe('RateLimiter (diperketat)', () => {
 // ---------------------------------------------------------------------------
 
 describe('verifyIdToken', () => {
-  const PROJECT_ID = 'autiplan-bd927';
+  const PROJECT_ID = 'demo-autiplan';
   let server: Server;
   let jwksUrl: string;
   let privateKeyPem: string;

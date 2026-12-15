@@ -1,6 +1,6 @@
-# Rahasia Worker, diisi lewat `wrangler secret put FIREBASE_SERVICE_ACCOUNT`.
-# File ini TIDAK boleh masuk git (sudah ada di .gitignore) dan kunci service
-# account harus tetap di luar repo.
-FIREBASE_PROJECT_ID=autiplan-bd927
+# Salin berkas ini menjadi `worker/.dev.vars` untuk pengembangan lokal (`npx wrangler dev`).
+# Untuk produksi, simpan lewat `npx wrangler secret put FIREBASE_SERVICE_ACCOUNT`.
+# Berkas `.dev.vars` TIDAK boleh masuk git (sudah ada di .gitignore).
+FIREBASE_PROJECT_ID=ISI_FIREBASE_PROJECT_ID
 # JSON kunci service account dalam SATU baris. Jangan commit nilai aslinya.
-FIREBASE_SERVICE_ACCOUNT={"type":"service_account","project_id":"autiplan-bd927","client_email":"ISI@autiplan-bd927.iam.gserviceaccount.com","private_key":"-----BEGIN PRIVATE KEY-----\nISI\n-----END PRIVATE KEY-----\n"}
+FIREBASE_SERVICE_ACCOUNT={"type":"service_account","project_id":"ISI_FIREBASE_PROJECT_ID","client_email":"ISI@ISI_FIREBASE_PROJECT_ID.iam.gserviceaccount.com","private_key":"-----BEGIN PRIVATE KEY-----\nISI\n-----END PRIVATE KEY-----\n"}

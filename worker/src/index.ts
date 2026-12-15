@@ -34,7 +34,8 @@ async function route(request: Request, env: Env): Promise<Response> {
   const match = (request.headers.get('Authorization') ?? '').match(/^Bearer\s+(.+)$/i);
   if (!match) return json(401, { error: 'unauthorized' });
 
-  const projectId = env.FIREBASE_PROJECT_ID || 'autiplan-bd927';
+  const projectId = env.FIREBASE_PROJECT_ID?.trim();
+  if (!projectId) return json(500, { error: 'internal' });
 
   let callerUid: string;
   try {
